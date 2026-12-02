@@ -7,8 +7,6 @@
 - [https://arxiv.org/abs/2609.31202 Preserve-and-Compose Training for Composed Image Retrieval] \n
 *Sehyun Kwon*, 2026. \n
 [https://arxiv.org/abs/2609.31202 paper] / [https://github.com/sehyunkwon/PACT code]
-- SpreadRAG: Geometric Bottleneck of Single-Vector Retrieval in Multi-Hop RAG \n
-Sahngmin Yoo, *Sehyun Kwon*†, 2026.
 
 == Journal Papers
 
@@ -18,6 +16,8 @@ Jaeyeon Kim\*, *Sehyun Kwon*\*, Joo Young Choi, Jongho Park, Jaewoong Cho, Jason
 
 == Conference Papers
 
+- SpreadRAG: Evidence Spread as a Difficulty Axis for Multi-Evidence Retrieval \n
+Sahngmin Yoo, *Sehyun Kwon*†, /AAAI 2027/.
 - [https://openreview.net/forum?id=G2cG3mQqop Image Clustering Conditioned on Text Criteria] \n
 *Sehyun Kwon*, Jaeseung Park, Minkyu Kim, Jaewoong Cho, Ernest K. Ryu, Kangwook Lee, /International Conference on Learning Representations (ICLR), 2024/. \n
 [https://openreview.net/forum?id=G2cG3mQqop paper] / [https://github.com/sehyunkwon/ICTC code]
