@@ -2,12 +2,6 @@
 # jemdoc: title{Publications | Sehyun Kwon}
 = Publications
 
-== Preprints
-
-- [https://arxiv.org/abs/2609.31202 Preserve-and-Compose Training for Composed Image Retrieval] \n
-*Sehyun Kwon*, 2026. \n
-[https://arxiv.org/abs/2609.31202 paper] / [https://github.com/sehyunkwon/PACT code]
-
 == Journal Papers
 
 - [https://openreview.net/forum?id=7t5DzaJOdB Task Diversity Shortens the In-context Learning Plateau] \n
@@ -16,6 +10,9 @@ Jaeyeon Kim\*, *Sehyun Kwon*\*, Joo Young Choi, Jongho Park, Jaewoong Cho, Jason
 
 == Conference Papers
 
+- [https://arxiv.org/abs/2609.31202 Preserve-and-Compose Training for Composed Image Retrieval] \n
+*Sehyun Kwon*, /International Conference on Learning Representations (ICLR), 2027/. \n
+[https://arxiv.org/abs/2609.31202 paper] / [https://github.com/sehyunkwon/PACT code]
 - [https://arxiv.org/abs/2612.14861 SpreadRAG: Evidence Spread as a Difficulty Axis for Multi-Evidence Retrieval] \n
 Sahngmin Yoo, *Sehyun Kwon*†, /Association for the Advancement of Artificial Intelligence (AAAI), 2027/. \n
 [https://arxiv.org/abs/2612.14861 paper]
