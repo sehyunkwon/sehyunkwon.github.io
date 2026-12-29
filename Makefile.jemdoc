@@ -1,5 +1,5 @@
 JEMDOC ?= jemdoc-rs
-SOURCES := index.jemdoc news.jemdoc publications.jemdoc professor.jemdoc members.jemdoc join.jemdoc teaching.jemdoc mat1004.jemdoc mat4091.jemdoc cv.jemdoc
+SOURCES := index.jemdoc news.jemdoc project.jemdoc publications.jemdoc professor.jemdoc members.jemdoc join.jemdoc teaching.jemdoc mat1004.jemdoc mat4091.jemdoc cv.jemdoc
 
 .PHONY: all preview
 

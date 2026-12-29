@@ -1,0 +1,47 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ERICA world model · 걸어 보는 캠퍼스</title>
+<style>
+:root{--ink:#0f2742;--line:#ffffff40}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#9fc0dd;font:14px/1.5 "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#fff}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas#c:active{cursor:grabbing}
+.p{background:#0f2742d9;border-radius:10px}
+#bar{position:fixed;left:16px;top:16px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 230px)}#bar>*{border:0;color:#fff;font:inherit;padding:9px 13px;border-radius:9px;background:#0f2742d9;cursor:pointer}#bar button:hover,#bar select:hover{background:#1c4470}#bar button.on{background:#f3b230;color:#1c1a10}#bar select{max-width:170px}#bar b{cursor:default}:focus-visible{outline:2px solid #f3b230;outline-offset:2px}
+#card{position:fixed;left:16px;bottom:16px;width:min(330px,calc(100% - 32px));padding:13px 16px}#card h1{font-size:19px;margin:0 0 2px;font-weight:700}#card p{margin:0;color:#d5dfea;font-size:13px}
+#map{position:fixed;right:16px;top:16px;width:190px;height:168px;border-radius:10px;border:2px solid #fff;cursor:pointer}
+#keys{position:fixed;right:16px;bottom:16px;padding:9px 13px;font-size:12.5px;color:#d5dfea}#keys b{color:#fff}
+#lift{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);display:none;border:0;color:#1c1a10;background:#f3b230;font:inherit;font-weight:700;padding:11px 18px;border-radius:9px;cursor:pointer}
+#stick{position:fixed;right:22px;bottom:22px;width:120px;height:120px;border-radius:50%;background:#0f274288;border:2px solid var(--line);display:none;touch-action:none}#stick i{position:absolute;left:38px;top:38px;width:44px;height:44px;border-radius:50%;background:#fff}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0f2742;font-size:16px}#load b{font-size:26px}
+
+@media(max-width:700px){#map{width:120px;height:106px}#bar{max-width:calc(100% - 156px)}#bar>*{padding:7px 9px;font-size:12px}#card h1{font-size:16px}}
+
+:root{--l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right));--b:max(16px,env(safe-area-inset-bottom));--u:max(12px,env(safe-area-inset-top))}
+body{overscroll-behavior:none;user-select:none}
+#load{z-index:20}#c:focus{outline:none}#bar{z-index:6}
+#panel,#actions,#guide{display:none}
+#mode{background:#153956;border:1px solid #93bad2}
+#keys{max-width:calc(100vw - 390px)}
+@media(max-width:760px){html:not(.touch) #keys{max-width:calc(100% - 24px);bottom:10px;left:12px;font-size:11px}html:not(.touch) #card{bottom:108px;max-width:55%}html:not(.touch) #bar b{display:none}}
+.touch #keys,.touch #bar b,.touch #bar{display:none}
+.touch #panel,.touch #actions{position:fixed;display:flex;gap:8px;z-index:5}
+.touch #panel{left:var(--l);top:var(--u)}
+.touch #panel button,.touch #actions button{font:700 14px system-ui;color:white;border:1px solid #ffffff55;min-height:46px;background:#0c2543eb;border-radius:15px;padding:0 15px;touch-action:manipulation;box-shadow:0 3px 12px #07142720}
+.touch #panel button[aria-expanded=true],.touch #actions #bike.on{color:#12243e;background:#d9fb59}
+.touch #actions{right:var(--r);bottom:calc(var(--b) + 8px);align-items:end}
+.touch #actions button{height:65px;border-radius:24px;min-width:64px;padding:0 10px}
+.touch #jump{height:75px!important;width:75px;border-radius:50%!important}
+.touch #stick{display:block;left:calc(var(--l) + 6px);bottom:calc(var(--b) + 6px);right:auto;background:#0d284d66;box-shadow:inset 0 0 0 13px #ffffff17}
+.touch #stick i{box-shadow:0 2px 9px #061b4077}
+.touch #map{right:var(--r);top:var(--u);width:clamp(92px,26vw,145px);height:auto}
+.touch #card{left:var(--l);top:calc(var(--u) + 54px);bottom:auto;width:auto;max-width:calc(100vw - 160px);padding:7px 12px;pointer-events:none}
+.touch #card h1{font-size:14px;margin:0}.touch #card p{display:none}
+.touch #bar.open{display:grid;grid-template-columns:1fr 1fr;gap:6px;left:var(--l);top:calc(var(--u) + 51px);width:min(296px,90vw);max-width:none;max-height:calc(100dvh - var(--u) - var(--b) - 54px);overflow:auto;background:#0a2039f7;padding:12px;border-radius:16px}
+.touch #bar>*{max-width:none;min-width:0;font-size:14px;padding:10px 6px;background:#214362;min-height:44px}
+.touch #bar .on{background:#d9fb59}.touch #go,.touch #mode,.touch #guide{grid-column:1/-1}
+.touch #guide{display:block;font-size:12px;line-height:1.7;color:#e6f3ff;background:transparent}
+.touch #lift{bottom:calc(var(--b) + 145px);width:max-content;max-width:85vw;z-index:3}
+@media(orientation:landscape){.touch #lift{bottom:var(--b);max-width:44vw}.touch #map{width:min(27vh,145px)}}
+@media(max-width:355px){.touch #actions{gap:4px}.touch #actions button{min-width:54px;padding:0 6px}.touch #jump{width:62px;height:62px!important}}
+</style>
+<canvas id="c"></canvas><div id="panel"><button id="menu" aria-expanded="false" aria-controls="bar">☰　메뉴</button></div><div id="actions"><button id="jump">점프</button></div><div id="bar"><b>ERICA world model</b><select id="go" aria-label="건물로 이동"><option value="">건물로 이동</option></select><button id="bike">자전거</button><button id="fly">위에서 보기</button><button id="tour">둘러보기</button><button id="sun">노을</button><button id="q">화질: 높게</button><button id="fx" class="on">효과: 켬</button><select id="mode" aria-label="조작 방식"><option value="auto">자동</option><option value="touch">터치 조작</option><option value="pc">PC 조작</option></select><span id="guide">왼쪽 스틱으로 이동하고 끝까지 밀면 빨라져요. 화면을 끌어 둘러보고 두 손가락으로 확대해 보세요.</span></div>
+<canvas id="map" width="380" height="336" aria-label="지도. 누르면 그 자리로 이동"></canvas>
+<div id="card" class="p"><h1 id="t"></h1><p id="s"></p></div><div id="keys" class="p"><b>WASD</b> 이동 · <b>Shift</b> 달리기 · <b>E</b> 자전거 · <b>Space</b> 점프 · <b>F</b> 들어가기·앉기·엘리베이터 · <b>끌기</b> 시점 · <b>휠</b> 거리</div><button id="lift">F</button><div id="stick"><i></i></div><div id="load"><b>ERICA</b><small>© ERICA world model · All rights reserved</small><span id="lt">캠퍼스를 펼치는 중</span></div>
+<script src="./878a1582bf7f595a.js"></script></html>

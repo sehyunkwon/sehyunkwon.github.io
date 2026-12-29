@@ -310,3 +310,17 @@ table.imgtable img {
 		padding-bottom: 0.8em;
 	}
 }
+
+.campus-project {max-width: 780px; line-height: 1.45}
+.campus-preview {display:block; position:relative; background:#142d47; overflow:hidden; border-radius:5px}
+.campus-preview img {display:block; width:100%; height:auto}
+.campus-preview span {position:absolute; bottom:6%; left:4%; padding:11px 18px; font:600 16px system-ui,sans-serif; background:#163e70; color:white; border:1px solid #ffffffaa; border-radius:6px}
+.campus-preview:hover span,.campus-preview:focus span {background:#255f9e}
+@media(max-width:700px){#layout-menu .menu-category{display:none}#layout-menu .menu-item{margin:0 5px 5px 0}#layout-menu a{margin-left:3px}#layout-menu{padding-bottom:4px}.campus-preview span{font-size:14px;padding:8px 12px}}
+
+.campus-project .campus-lead {font-size:.9375em; color:#585858; margin:0 0 .85em; line-height:1.4}
+.campus-lead a {text-decoration:underline; text-decoration-color:#a8bbce; text-underline-offset:3px}
+#eunjin-kim:target {scroll-margin-top:4em; background:#fff0b8; box-shadow:0 0 0 3px #fff0b8; border-radius:2px; font-weight:bold}
+
+.campus-rights {margin:.35em 0 0; text-align:right}
+.campus-rights a {color:#535e69}

@@ -1,0 +1,13 @@
+© ERICA world model · All rights reserved
+
+This notice applies to the original game code, 3D scenes, assets and campus data
+created for ERICA world model, to the extent those materials are protected.
+You are welcome to play at https://sehyunkwon.github.io/erica/ and share the link.
+Please contact the project team for permission before copying, modifying,
+redistributing, extracting assets from, or rehosting this work.
+
+This notice does not limit rights granted by applicable law, GitHub's terms,
+or prior or third-party licenses. Third-party materials retain their own terms.
+The site template's MIT notice is preserved in the repository's LICENSE.
+
+Contact: https://sehyunkwon.github.io/professor.html

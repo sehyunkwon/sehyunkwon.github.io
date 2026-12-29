@@ -9,3 +9,13 @@ _site
 Gemfile.lock
 node_modules/
 vendor
+# Keep ERICA authoring files and local history outside the Pages tree
+/erica-private/
+/erica/source/
+/erica/world*.txt
+/erica/*.map
+/erica/*.zip
+/erica/*.bundle
+/erica/*.py
+/erica/*.cjs
+/erica/*.html.bak
